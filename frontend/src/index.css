@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --jarvis-primary: #00d4ff;
+  --jarvis-accent: #ff6b35;
+  --jarvis-bg: #050a0f;
+  --jarvis-surface: #0a1628;
+  --jarvis-success: #00ff88;
+  --jarvis-warning: #ffb800;
+  --jarvis-danger: #ff3860;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--jarvis-bg);
+  color: #c8dff0;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* ── Scrollbars ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: rgba(0, 212, 255, 0.03); }
+::-webkit-scrollbar-thumb { background: rgba(0, 212, 255, 0.25); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 212, 255, 0.5); }
+
+/* ── Glow utilities ─────────────────────────── */
+.glow-cyan {
+  text-shadow: 0 0 8px #00d4ff, 0 0 20px rgba(0,212,255,0.5);
+}
+.glow-orange {
+  text-shadow: 0 0 8px #ff6b35, 0 0 20px rgba(255,107,53,0.5);
+}
+.glow-green {
+  text-shadow: 0 0 8px #00ff88, 0 0 20px rgba(0,255,136,0.5);
+}
+.glow-red {
+  text-shadow: 0 0 8px #ff3860, 0 0 20px rgba(255,56,96,0.5);
+}
+
+.border-glow {
+  box-shadow: 0 0 15px rgba(0,212,255,0.2), inset 0 0 15px rgba(0,212,255,0.03);
+  border: 1px solid rgba(0,212,255,0.2);
+}
+
+/* ── Panel glass component ──────────────────── */
+.panel {
+  @apply bg-white/5 backdrop-blur-xl rounded-lg;
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255,255,255,0.03);
+}
+
+.panel-hover {
+  @apply panel transition-all duration-200;
+}
+.panel-hover:hover {
+  border-color: rgba(0, 212, 255, 0.3);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 212, 255, 0.1);
+}
+
+/* ── HUD corner brackets ────────────────────── */
+.hud-corner-tl::before,
+.hud-corner-tr::before,
+.hud-corner-bl::before,
+.hud-corner-br::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--jarvis-primary);
+  border-style: solid;
+  opacity: 0.7;
+}
+.hud-corner-tl::before { top: 0; left: 0; border-width: 1px 0 0 1px; }
+.hud-corner-tr::before { top: 0; right: 0; border-width: 1px 1px 0 0; }
+.hud-corner-bl::before { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+.hud-corner-br::before { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+/* ── Status dot ─────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.online { background: #00ff88; box-shadow: 0 0 6px #00ff88; }
+.status-dot.offline { background: #ff3860; box-shadow: 0 0 6px #ff3860; }
+.status-dot.warning { background: #ffb800; box-shadow: 0 0 6px #ffb800; }
+
+/* ── Typing cursor ──────────────────────────── */
+.typing-cursor::after {
+  content: '▋';
+  animation: blink 1s step-end infinite;
+  color: var(--jarvis-primary);
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Chart tooltips ─────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(10, 22, 40, 0.95) !important;
+  border: 1px solid rgba(0, 212, 255, 0.2) !important;
+  border-radius: 6px !important;
+}
+
+/* ── Input styles ───────────────────────────── */
+.jarvis-input {
+  @apply w-full bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm text-blue-100;
+  @apply focus:outline-none focus:border-jarvis-primary/50 transition-colors;
+}
+.jarvis-input:focus {
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.1);
+}
+
+/* ── Button styles ──────────────────────────── */
+.btn-primary {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+  background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,212,255,0.05));
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: #00d4ff;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, rgba(0,212,255,0.25), rgba(0,212,255,0.1));
+  box-shadow: 0 0 15px rgba(0,212,255,0.2);
+}
+
+.btn-danger {
+  @apply px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200;
+  background: rgba(255,56,96,0.1);
+  border: 1px solid rgba(255,56,96,0.3);
+  color: #ff3860;
+}
+.btn-danger:hover {
+  background: rgba(255,56,96,0.2);
+  box-shadow: 0 0 15px rgba(255,56,96,0.2);
+}
+
+/* ── Loading spinner ────────────────────────── */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0,212,255,0.1);
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
